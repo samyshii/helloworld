@@ -2,7 +2,15 @@
 
 A 2D sword-fighting game you play by waving your hand at your webcam. The faster you flick, the more damage you deal!
 
+## ▶️ Play now
+
+**[Play in your browser → samyshii.github.io/helloworld](https://samyshii.github.io/helloworld/)**
+
+No download needed — just open the link and allow camera access. (The first load takes a few seconds while the hand-tracking loads.)
+
 ## How to play
+
+You can either use the live link above, or run it on your own computer:
 
 1. Open the `helloworld` folder on your Desktop.
 2. **Double-click `start.command`.**
@@ -27,9 +35,12 @@ Then open your browser and go to `http://localhost:8787`.
 
 To stop the game server, close the black terminal window (or press Control+C in it).
 
-## What's here so far (v1)
+## Features
 
-- One level, one enemy soldier, full hand-flick combat with particles, screen shake, floating damage numbers, and sound effects.
-- Coins are earned per fight (not saved between sessions yet).
-
-More levels, a gear shop, and coin-saving are planned next!
+- **Multiple levels** — each with its own map (forest, rocks, snow, lava) and a tougher enemy whose wind-up gets faster, tightening your parry timing.
+- **Live hand-tracking window** — a small webcam preview shows your hand with the tracked skeleton so you can see exactly what the game sees.
+- **Gear shop (the Armory)** — spend coins earned in battle on weapons and armor across four rarity tiers, with permanent stat upgrades.
+- **Combo system** — chain quick hits for a growing combo multiplier.
+- **Loads of juice** — particles, screen shake, screen flash, floating damage numbers, and fully synthesized sound effects (including shop purchase/equip chimes).
+- **Progress is saved** — coins, unlocked levels, and owned/equipped gear persist between sessions via your browser's local storage.
+- **No camera? No problem** — falls back to mouse control automatically.
