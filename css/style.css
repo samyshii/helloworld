@@ -1,0 +1,90 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #1c2748 0%, transparent 60%),
+    radial-gradient(900px 600px at 50% 120%, #241a34 0%, transparent 55%),
+    linear-gradient(160deg, #0a0e1a 0%, #10132a 55%, #0a0e1a 100%);
+  background-color: #080b14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+#game-wrap {
+  width: 100%;
+  max-width: 1000px;
+  aspect-ratio: 960 / 540;
+  padding: 16px;
+  position: relative;
+}
+
+/* Glowing frame around the play area */
+#game-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(150deg, rgba(255,209,92,0.65), rgba(90,110,170,0.25) 40%, rgba(255,209,92,0.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #0a0e1a;
+  border-radius: 16px;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.65),
+    0 0 60px rgba(90, 110, 190, 0.25);
+}
+
+#game-canvas.hide-cursor {
+  cursor: none;
+}
+
+/* Live webcam window with the tracked hand skeleton (camera mode only) */
+.hand-preview-wrap {
+  position: absolute;
+  right: 26px;
+  bottom: 26px;
+  z-index: 3;
+  border-radius: 12px;
+  padding: 4px;
+  background: linear-gradient(150deg, rgba(255,209,92,0.55), rgba(90,110,170,0.3));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.hand-preview-cam {
+  display: block;
+  width: 200px;
+  height: 150px;
+  border-radius: 9px;
+  background: #0a0e1a;
+}
+
+.hand-preview-label {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-family: "Rubik", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #ffd15c;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
